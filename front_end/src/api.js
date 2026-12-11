@@ -1,12 +1,5 @@
-// Kontrak API (dipakai nanti oleh backend FastAPI):
-//   POST {VITE_API_URL}/prediksi
-//   body  : { "teks": "..." }  atau  { "url": "https://..." }
-//   balas : { "skor": 0-100,            // peluang FAKTA menurut model (100 = sangat yakin fakta)
-//             "ringkasan": "...",
-//             "domain": "Resmi (.go.id)" | "Tidak dikenal" | "-",
-//             "klarifikasi_serupa": 0,   // jumlah arsip klarifikasi Komdigi yang mirip
-//             "rujukan": [{ "judul": "...", "url": "...", "kemiripan": 0.8 }] }  // opsional
-const API_URL = import.meta.env.VITE_API_URL;
+const dariLink = new URLSearchParams(window.location.search).get("api");
+const API_URL = (dariLink || import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
 export const MODE_CONTOH = !API_URL;
 
@@ -14,7 +7,6 @@ function tunggu(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-// Data CONTOH untuk mengembangkan tampilan sebelum backend jadi. Bukan hasil model.
 async function periksaContoh({ tab, url, teks }) {
   await tunggu(700);
   const nilai = (tab === "url" ? url : teks).toLowerCase();
